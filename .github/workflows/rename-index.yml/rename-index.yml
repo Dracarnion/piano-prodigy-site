@@ -1,0 +1,17 @@
+name: Rename landing page to index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git mv piano-prodigy-blueprint-landing-page.html index.html
+          git config user.name "Dracarnion"
+          git config user.email "jesseroper@gmail.com"
+          git commit -m "Rename landing page to index.html"
+          git push
